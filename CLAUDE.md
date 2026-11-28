@@ -56,7 +56,8 @@ Toda la documentación vive en `docs/`. Si algo aquí contradice `docs/`, gana `
 - `stores/` (Pinia) — `TimerStore.ts` (timers, jugadores y sincronización con Firestore, clases
   `Timer` y `Player`), `UserStore.ts` (sesión y usuario), `MainStore.ts` (Firebase listo).
 - `composables/` — `useFirebaseAuth.ts` y `useFirestore.ts`, envoltorios finos sobre Firebase;
-  `useCountdown.ts` (reloj), `useAutoSave.ts` (guardado cada 15 s y al pausar) y `useWakeLock.ts`.
+  `useCountdown.ts` (reloj), `useAutoSave.ts` (guardado cada 15 s, al pausar, al salir de la
+  pantalla, al pasar a segundo plano y en `pagehide`) y `useWakeLock.ts`.
 - `types/` — `models.ts` (documentos de Firestore: `TimerData`, `PlayerData`, `UserData`),
   `stores.ts` (tipos de los stores) y `.d.ts` de `$firestore`, `$auth`, `$bootstrap` y Bootstrap.
 - `plugins/` — `firebase.client.ts` (inicializa Firebase) y `useBootstrap.client.ts`.
