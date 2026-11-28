@@ -35,6 +35,18 @@ const setVisibility = (page, state) => page.evaluate(value => {
 
 const countdowns = page => page.locator('.timer-countdown')
 
+// Segundo plano con el JS congelado (como iOS): pauseAt detiene los timers de la página y
+// setSystemTime mueve la hora sin dispararlos, así que al volver solo el refresco de
+// visibilitychange puede mostrar el tiempo real (Vue pinta con microtareas, no con timers)
+// En total pasan `ms` desde la llamada (pauseAt necesita una hora futura: aquí, 1 s después)
+async function frozenInBackground(page, ms) {
+    const start = await page.evaluate(() => Date.now())
+    await page.clock.pauseAt(start + 1000)
+    await setVisibility(page, 'hidden')
+    await page.clock.setSystemTime(start + ms)
+    await setVisibility(page, 'visible')
+}
+
 // Crea un timer de 10 minutos y abre su pantalla
 async function startTimerApp(page, { players = 2, continuous = false } = {}) {
     await openTimers(page)
@@ -131,6 +143,50 @@ test.describe('Reloj (invitado)', () => {
         await expect.poll(() => page.evaluate(() => window.__alarms)).toBe(1)
         await setVisibility(page, 'visible')
         expect(await page.evaluate(() => window.__alarms)).toBe(1)
+    })
+
+    test('al volver de segundo plano (JS congelado) se ve el tiempo real', async ({ page }) => {
+        await startTimerApp(page)
+        await page.locator('.player-container .btn-primary').first().click()
+        await frozenInBackground(page, 60 * 1000)
+        await expect(countdowns(page)).toHaveText([/^(9 : 00|8 : 59)$/, '10 : 00'])
+        await expect(page.locator('.player-container').first().locator('button').first()).toContainText('pause_circle')
+    })
+
+    test('si el tiempo se acabó con el JS congelado, al volver se ve 0 y la alarma suena una vez', async ({ page }) => {
+        await startTimerApp(page)
+        await page.locator('.player-container .btn-primary').first().click()
+        await frozenInBackground(page, (10 * 60 + 5) * 1000)
+        await expect(countdowns(page).first()).toHaveText('0 : 00')
+        await expect(page.locator('.player-container').first().locator('button').first()).toContainText('play_circle')
+        await expect.poll(() => page.evaluate(() => window.__alarms)).toBe(1)
+    })
+
+    test('Continuous: al volver de segundo plano el turno sigue y "siguiente" funciona', async ({ page }) => {
+        await startTimerApp(page, { players: 2, continuous: true })
+        const main = page.locator('.controls button').first()
+        await main.click() // arranca el jugador 1
+        await frozenInBackground(page, 60 * 1000)
+        await expect(countdowns(page)).toHaveText([/^(9 : 00|8 : 59)$/, '10 : 00'])
+
+        await main.click() // siguiente: jugador 2
+        const first = await countdowns(page).first().textContent()
+        await page.clock.fastForward('00:10')
+        await expect(countdowns(page).first()).toHaveText(first)
+        await expect(countdowns(page).nth(1)).not.toHaveText('10 : 00')
+    })
+
+    test('invitado: salir a la lista y volver a abrir el timer conserva el tiempo restante', async ({ page }) => {
+        await startTimerApp(page)
+        await page.locator('.player-container .btn-primary').first().click()
+        await page.clock.fastForward('01:00')
+        await page.locator('.player-container .btn-secondary').first().click()
+        const paused = await countdowns(page).first().textContent()
+
+        await page.locator('.light-header button').first().click()
+        await expect(page.locator('.timer-page h6')).toHaveText('Timers')
+        await page.locator('.timer-page .btn-success.me-2').first().click()
+        await expect(countdowns(page)).toHaveText([paused, '10 : 00'])
     })
 
     test('la pantalla se mantiene encendida en el timer y se libera al salir', async ({ page }) => {

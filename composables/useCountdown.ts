@@ -21,7 +21,8 @@ export default function () {
         const clock = clocks[i]
         if (!clock) return 0
         if (clock.startedAt === null) return clock.remainingMs
-        return Math.max(clock.remainingMs - (at - clock.startedAt), 0)
+        // Entre 0 y remainingMs: si la hora del sistema retrocede, el tiempo no crece
+        return Math.min(Math.max(clock.remainingMs - (at - clock.startedAt), 0), clock.remainingMs)
     }
 
     const isRunning = (i: number): boolean => !!clocks[i] && clocks[i].startedAt !== null
