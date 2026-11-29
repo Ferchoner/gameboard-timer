@@ -26,7 +26,7 @@ const autoSave = useAutoSave(countdown, () => players.value.length, (timeValues)
   if (timer.value) timerStore.syncTimeValues(timerIndex, timeValues);
 });
 const current = ref(0);
-const pendingAlarm = ref<number | null>(null);  // jugador que llegó a 0 en segundo plano
+const alarmPending = ref(false);
 const timeOverAudio = ref<HTMLAudioElement | null>(null);
 
 const isPlaying = computed(() => countdown.anyRunning());
@@ -101,7 +101,7 @@ function resetAll() {
 // Alarma: si la app está en segundo plano, suena al volver
 function playTimeAlert(playerNumber: number) {
   if (document.visibilityState === 'hidden') {
-    pendingAlarm.value = playerNumber;
+    alarmPending.value = true;
     return;
   }
   const audio = timeOverAudio.value;
@@ -120,10 +120,9 @@ function onVisibilityChange() {
   if (document.visibilityState !== 'visible') return;
   countdown.refresh();
   wakeLock.request();
-  if (pendingAlarm.value !== null) {
-    const player = pendingAlarm.value;
-    pendingAlarm.value = null;
-    playTimeAlert(player);
+  if (alarmPending.value) {
+    alarmPending.value = false;
+    playTimeAlert(current.value);
   }
 }
 

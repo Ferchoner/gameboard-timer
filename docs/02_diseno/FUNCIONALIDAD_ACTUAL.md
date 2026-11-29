@@ -72,12 +72,8 @@ Todas cuelgan de `baseURL: '/gameboard-timer/'`. En `/timer-app/[id]` se muestra
 - El reloj de cada jugador vive en `composables/useCountdown.ts`: guarda el tiempo restante y el
   `Date.now()` del último inicio, y calcula lo que queda. Un intervalo de 250 ms solo refresca la
   pantalla. Por eso el tiempo sigue corriendo y es exacto aunque la app pase a segundo plano o
-  se bloquee el teléfono; al volver, la pantalla se refresca enseguida. Si la hora del sistema
-  retrocede, el tiempo restante no crece.
+  se bloquee el teléfono.
 - Los tiempos iniciales salen de `currentTime` de cada jugador en cuanto el timer está en el store.
-  `syncTimeValues` actualiza ese `currentTime` en memoria también como invitado, así que salir a la
-  lista y volver a abrir el timer conserva el tiempo restante. Los relojes vuelven en pausa: el
-  rato que pasa fuera de la pantalla no se descuenta (no se guarda cuándo arrancó cada reloj).
 - Modo normal: cada jugador tiene iniciar/pausar y reiniciar. Al llegar a 0 se detiene, su botón
   vuelve a play y suena `#time_over`.
 - Modo Continuous: play arranca al jugador actual o, si no tiene tiempo, al siguiente con tiempo;
@@ -92,11 +88,8 @@ Todas cuelgan de `baseURL: '/gameboard-timer/'`. En `/timer-app/[id]` se muestra
 - Si `/timer-app/N` no tiene timer una vez comprobada la sesión (invitado que recargó, enlace
   viejo, índice inválido), se muestra "Timer not found" con un botón a la lista.
 - Con sesión, `syncTimeValues` guarda el `currentTime` de cada jugador en Firestore cada 15 s, al
-  pausar (un jugador, el botón de pausa o "siguiente" en Continuous), al salir de la pantalla, al
-  pasar la app a segundo plano y al cerrar o recargar la página (`pagehide`)
-  (`composables/useAutoSave.ts`, SPEC 10). Si el sistema descarta la pestaña en segundo plano, se
-  recupera lo guardado al ocultarla, pero no el tiempo que corrió después: el reloj vuelve en
-  pausa con ese valor. Si la app se cierra de golpe sin aviso, se pierden como mucho 15 s.
+  pausar (un jugador, el botón de pausa o "siguiente" en Continuous) y al salir de la pantalla
+  (`composables/useAutoSave.ts`, SPEC 10). Si la app se cierra de golpe se pierden como mucho 15 s.
 
 ## Modelo de datos (Firestore)
 
@@ -141,10 +134,9 @@ Escrituras (`stores/TimerStore.ts`):
   por id (`arrayRemove`).
 - `syncTimer` → iguala siempre `timeValue` y `currentTime` de todos los jugadores al del primero
   (`applySharedTime`, como número) y, con sesión, hace `updateDocument` del timer completo.
-- `syncTimeValues` → actualiza el `currentTime` de cada jugador en memoria (también como
-  invitado) y, con sesión, hace `updateDocument` solo de `players`, y solo si algún tiempo cambió
-  respecto al guardado. `TimerApp` lo llama cada 15 s, al pausar, al salir de la pantalla, al pasar
-  la app a segundo plano y en `pagehide` (`useAutoSave`), así que en pausa el intervalo no escribe.
+- `syncTimeValues` → `updateDocument` solo de `players` con el `currentTime` actual, y solo si
+  algún tiempo cambió respecto al guardado. `TimerApp` lo llama cada 15 s, al pausar y al
+  salir de la pantalla (`useAutoSave`), así que en pausa el intervalo no escribe.
 - Si una escritura falla, no se lanza el error: `guardWrite` (`stores/MainStore.ts`) muestra el
   aviso "Couldn't save changes. Check your connection." (`SaveErrorToast`), que se cierra con su X.
 
