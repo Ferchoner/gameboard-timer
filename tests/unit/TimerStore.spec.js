@@ -175,10 +175,9 @@ describe('TimerStore', () => {
         expect(firestore.updateDocument).toHaveBeenCalledTimes(2)
     })
 
-    it('syncTimeValues como invitado actualiza currentTime en memoria y no llama a Firestore', async () => {
+    it('syncTimeValues como invitado no llama a Firestore', async () => {
         await store.syncTimeValues(0, [FULL - 500, FULL])
         expect(firestore.updateDocument).not.toHaveBeenCalled()
-        expect(store.timers[0].players.map(p => p.currentTime)).toEqual([(FULL - 500) / 6000, 25])
     })
 
     it('borrar un timer con sesión quita su referencia por id, no por posición', async () => {

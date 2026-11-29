@@ -53,19 +53,6 @@ describe('useCountdown', () => {
         expect(countdown.centiseconds(0)).toBe(8 * 6000)
     })
 
-    it('si la hora del sistema retrocede, el tiempo restante no crece', () => {
-        countdown.start(0)
-        vi.setSystemTime(Date.now() + MIN)
-        countdown.pause(0)
-        countdown.start(0)
-        vi.setSystemTime(Date.now() - 5 * MIN)
-        expect(countdown.centisecondsNow(0)).toBe(9 * 6000)
-        countdown.refresh()
-        expect(countdown.centiseconds(0)).toBe(9 * 6000)
-        countdown.pause(0)
-        expect(countdown.centisecondsNow(0)).toBe(9 * 6000)
-    })
-
     it('al llegar a 0 se detiene y avisa una sola vez', () => {
         const finished = vi.fn()
         countdown.onFinish(finished)

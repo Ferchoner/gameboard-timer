@@ -114,25 +114,24 @@ export const useTimerStore = defineStore( 'TimerStore', {
                 return guardWrite(updateDocument('Timers', this.timers[i]!.FSid, frData));
             }
         },
-        // timeValues: centésimas restantes por jugador. Actualiza currentTime (en minutos) en memoria,
-        // también como invitado, para que al volver a abrir el timer se vea el tiempo restante.
-        // Con sesión escribe en Firestore solo si algún tiempo cambió: en pausa no hay escrituras.
+        // timeValues: centésimas restantes por jugador. Solo escribe si algún tiempo cambió desde
+        // lo último guardado (currentTime, en minutos): en pausa no hay escrituras.
         async syncTimeValues(i: number, timeValues: number[]) {
             const userStore = useUserStore();
             const timer = this.timers[i];
-            if (!timer) return null;
+            if (!timer || !userStore.user.uid || !userStore.usrChecked) return null;
             const changed = timer.players.some((player, j) =>
                 timeValues[j] !== undefined && Math.round(Number(player.currentTime) * 6000) !== timeValues[j]);
             if (!changed) return null;
 
-            timer.players.forEach((player, j) => {
-                if (timeValues[j] !== undefined) player.currentTime = timeValues[j]! / 6000;
-            });
-            if (!userStore.user.uid || !userStore.usrChecked) return null;
-
             const { updateDocument } = useFirestore();
             const frData: { players?: PlayerData[] } = {};  // Only pass players to update them
-            frData.players = timer.players.map(player => ({...player}));
+            frData.players = timer.players.map((player, j) => {
+                if (timeValues[j] !== undefined) {
+                    player.currentTime = (timeValues[j]! / 6000);
+                }
+                return {...player}
+            });
             return guardWrite(updateDocument('Timers', timer.FSid, frData));
         }
     }

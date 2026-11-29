@@ -54,11 +54,6 @@ terminada; ahora entra en una etapa de mejoras y ajustes.
   Khand 500/700 locales (OFL); Bootstrap por partes; sin `getAnalytics` (se deja `measurementId` en
   la configuración); guardado cada 15 s, al pausar y al salir; límite de tamaño = medido + 10 %
   (spec 10, Fernando, 2026-11-12).
-- Reloj al volver (revisión con `/verificar-cambio` del 2026-11-28, sin spec): guardar también al
-  pasar a segundo plano y en `pagehide` (amplía la spec 10); el invitado conserva en memoria el
-  tiempo restante al salir del timer (era un fallo); el tiempo restante no crece si la hora del
-  sistema retrocede. Recuperar el tiempo que corre con la pestaña descartada exigiría guardar
-  cuándo arrancó cada reloj, un cambio de modelo que necesita su propia spec (Fernando, 2026-11-28).
 - Dependabot no propone versiones mayores de TypeScript: vue-tsc aún no funciona con TypeScript 7
   (PR #28, Fernando, 2026-11-12). Se revisa cuando vue-tsc lo soporte.
 
