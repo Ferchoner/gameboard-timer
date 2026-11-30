@@ -74,7 +74,9 @@ Todas cuelgan de `baseURL: '/gameboard-timer/'`. En `/timer-app/[id]` se muestra
   pantalla. Por eso el tiempo sigue corriendo y es exacto aunque la app pase a segundo plano o
   se bloquee el teléfono; al volver, la pantalla se refresca enseguida. Si la hora del sistema
   retrocede, el tiempo restante no crece.
-- Los tiempos iniciales salen de `currentTime` de cada jugador en cuanto el timer está en el store.
+- Los tiempos iniciales salen de `currentTime` de cada jugador en cuanto el timer está en el store,
+  redondeados a centésimas al leerlos (se guardan en minutos como centésimas / 6000, y sin redondear
+  la coma flotante podía quitar una centésima: pausar en `1 : 05`, salir y volver mostraba `1 : 04`).
   `syncTimeValues` actualiza ese `currentTime` en memoria también como invitado, así que salir a la
   lista y volver a abrir el timer conserva el tiempo restante. Los relojes vuelven en pausa: el
   rato que pasa fuera de la pantalla no se descuenta (no se guarda cuándo arrancó cada reloj).
