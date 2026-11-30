@@ -66,6 +66,27 @@ describe('useCountdown', () => {
         expect(countdown.centisecondsNow(0)).toBe(9 * 6000)
     })
 
+    it('lee el tiempo guardado sin perder una centésima por coma flotante (1 : 05 sigue en 1 : 05)', () => {
+        // currentTime se guarda en minutos como cs / 6000; 6500 / 6000 * 60000 da 64999,99…
+        countdown.init([6500 / 6000])
+        expect(countdown.centisecondsNow(0)).toBe(6500)
+    })
+
+    it('el ida y vuelta centésimas → minutos → reloj es exacto (cada centésima de 0 a 2 min y cada segundo hasta 120 min)', () => {
+        const clock = useCountdown()
+        const distintos = []
+        const valores = new Set()
+        for (let cs = 0; cs <= 2 * 6000; cs++) valores.add(cs)
+        for (let cs = 0; cs <= 120 * 6000; cs += 100) valores.add(cs)
+        for (const cs of valores) {
+            clock.init([cs / 6000])
+            if (clock.centisecondsNow(0) !== cs) distintos.push(cs)
+        }
+        clock.dispose()
+        expect(distintos.slice(0, 5)).toEqual([])
+        expect(distintos).toHaveLength(0)
+    })
+
     it('al llegar a 0 se detiene y avisa una sola vez', () => {
         const finished = vi.fn()
         countdown.onFinish(finished)

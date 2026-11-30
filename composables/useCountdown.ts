@@ -55,8 +55,10 @@ export default function () {
         if (!ticker) ticker = setInterval(refresh, REFRESH_MS)
     }
 
+    // currentTime se guarda en minutos como centésimas / 6000; redondear a centésimas al leer evita
+    // que la coma flotante (p. ej. 64999,99… ms) haga perder una centésima y un segundo en pantalla
     const newClock = (minutes: number): Clock => ({
-        remainingMs: Math.max(Number(minutes) || 0, 0) * 60000,
+        remainingMs: Math.round(Math.max(Number(minutes) || 0, 0) * 6000) * 10,
         startedAt: null,
         finished: false
     })
