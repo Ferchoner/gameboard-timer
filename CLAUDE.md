@@ -96,13 +96,14 @@ Toda la documentación vive en `docs/`. Si algo aquí contradice `docs/`, gana `
 - `npm run typecheck` — revisa los tipos de los `.ts` y `.vue` con `vue-tsc` (`nuxi typecheck`).
   Debe terminar sin errores y sin `@ts-ignore` nuevos.
 - `npm run test:unit` — pruebas unitarias con Vitest (`tests/unit/`: `useCountdown`, `useAutoSave`,
-  `TimerStore`, `UserStore`, `randomPlayer`, `authErrors` e `icons`).
+  `TimerStore`, `UserStore`, `randomPlayer`, `authErrors`, `icons` y `bundleSize`).
 - `npm run test:e2e` — pruebas E2E con Playwright (`tests/e2e/`) contra el build de producción, en
   Chromium de escritorio y móvil emulado. Antes: `NITRO_PRESET=github-pages npm run build`. La
   primera vez: `npx playwright install chromium`.
 - `npm test` — unitarias y E2E.
-- `npm run size` — falla si el JavaScript de entrada del build pasa de 229 KB gzip
-  (`scripts/check-bundle-size.mjs`). Antes: `NITRO_PRESET=github-pages npm run build`.
+- `npm run size` — falla si el JavaScript que se carga al arrancar (chunk de entrada y sus
+  importaciones estáticas) pasa de 280 KB gzip (`scripts/check-bundle-size.mjs`). Antes:
+  `NITRO_PRESET=github-pages npm run build`.
 - `npm run test:rules` — pruebas de `firestore.rules` con el emulador de Firestore
   (`tests/rules/`). Necesita Java 21 o posterior; la CI lo instala. Las reglas se publican solas
   con `rules.yml` tras el merge, si cambian (ver `docs/07_publicacion/PUBLICACION_GITHUB_PAGES.md`).

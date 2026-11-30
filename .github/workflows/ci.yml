@@ -90,7 +90,7 @@ jobs:
         env:
           NITRO_PRESET: github-pages
 
-      # Falla si el JavaScript de entrada pasa del límite (scripts/check-bundle-size.mjs)
+      # Falla si el JavaScript que se carga al arrancar pasa del límite (scripts/check-bundle-size.mjs)
       - name: Tamaño del JavaScript
         run: npm run size
 
