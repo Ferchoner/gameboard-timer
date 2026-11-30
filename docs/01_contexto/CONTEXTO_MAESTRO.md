@@ -61,6 +61,10 @@ terminada; ahora entra en una etapa de mejoras y ajustes.
   cuándo arrancó cada reloj, un cambio de modelo que necesita su propia spec (Fernando, 2026-11-28).
   En `master` desde el PR #42 (el #39 se revirtió en el #40 y el #41 no lo volvió a aplicar);
   Fernando lo probó en un móvil real con la checklist manual el 2026-11-29.
+- `npm run size` mide todo el JS que se carga al arrancar (chunk de entrada y sus importaciones
+  estáticas), no solo el chunk de entrada, con límite = medido + 10 % (253,7 → 280 KB gzip). Con
+  Nuxt 4.6 Vue iba en dos chunks aparte que no contaban; Nuxt 4.7 (PR #45 de Dependabot) los mete en
+  el de entrada y el chequeo viejo fallaba sin que pesara más (Fernando, 2026-11-30).
 - Dependabot no propone versiones mayores de TypeScript: vue-tsc aún no funciona con TypeScript 7
   (PR #28, Fernando, 2026-11-12). Se revisa cuando vue-tsc lo soporte.
 
