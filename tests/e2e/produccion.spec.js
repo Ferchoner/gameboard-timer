@@ -57,6 +57,10 @@ test.describe('Producción bajo /gameboard-timer/', () => {
         const loading = page.locator('.loading-container')
         await expect(loading.locator('img.loading-img')).toBeVisible()
         await expect(loading.getByRole('alert')).toHaveCount(0)
+        // El loading ya viene en el HTML prerenderizado: verlo no significa que app.vue haya montado y
+        // creado su setTimeout de 15 s. Si el reloj avanza antes, ese timer nunca se dispara (con
+        // Nuxt 4.7 pasaba 2 de cada 60 veces). Se espera a que Nuxt termine de hidratar.
+        await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.$nuxt?.isHydrating === false)
 
         await page.clock.runFor(15000)
         await expect(loading.getByRole('alert')).toContainText("Couldn't connect")
