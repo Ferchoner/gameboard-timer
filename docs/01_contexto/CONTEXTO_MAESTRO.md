@@ -59,6 +59,8 @@ terminada; ahora entra en una etapa de mejoras y ajustes.
   tiempo restante al salir del timer (era un fallo); el tiempo restante no crece si la hora del
   sistema retrocede. Recuperar el tiempo que corre con la pestaña descartada exigiría guardar
   cuándo arrancó cada reloj, un cambio de modelo que necesita su propia spec (Fernando, 2026-11-28).
+  En `master` desde el PR #42 (el #39 se revirtió en el #40 y el #41 no lo volvió a aplicar);
+  Fernando lo probó en un móvil real con la checklist manual el 2026-11-29.
 - Dependabot no propone versiones mayores de TypeScript: vue-tsc aún no funciona con TypeScript 7
   (PR #28, Fernando, 2026-11-12). Se revisa cuando vue-tsc lo soporte.
 
