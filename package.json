@@ -16,11 +16,11 @@
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "6.0.0",
-    "@nuxt/devtools": "^4.2.2",
-    "@playwright/test": "^1.65.1",
+    "@nuxt/devtools": "^4.3.0",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
-    "firebase-tools": "15.37.0",
-    "nuxt": "^4.7.0",
+    "firebase-tools": "15.38.1",
+    "nuxt": "^4.7.1",
     "typescript": "6.0.3",
     "vitest": "^5.1.2",
     "vue-tsc": "3.3.14"
