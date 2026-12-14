@@ -17,20 +17,20 @@
   "devDependencies": {
     "@firebase/rules-unit-testing": "6.0.0",
     "@nuxt/devtools": "^4.3.0",
-    "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11",
-    "firebase-tools": "15.38.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "firebase-tools": "15.39.0",
     "nuxt": "^4.7.1",
     "typescript": "6.0.3",
     "vitest": "^5.1.2",
-    "vue-tsc": "3.3.14"
+    "vue-tsc": "3.4.1"
   },
   "dependencies": {
     "@pinia/nuxt": "^1.0.3",
     "bootstrap": "^5.3.9",
-    "firebase": "^13.4.0",
+    "firebase": "^13.5.0",
     "pinia": "^4.1.0",
-    "sass": "^1.108.2"
+    "sass": "^1.109.0"
   },
   "engines": {
     "node": ">=24.12.0"
