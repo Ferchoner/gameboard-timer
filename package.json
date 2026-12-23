@@ -18,18 +18,18 @@
   "devDependencies": {
     "@firebase/rules-unit-testing": "6.0.0",
     "@nuxt/devtools": "^4.3.0",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "firebase-tools": "15.39.0",
     "nuxt": "^4.7.1",
     "typescript": "6.0.3",
     "vitest": "^5.1.2",
-    "vue-tsc": "3.4.1"
+    "vue-tsc": "3.4.4"
   },
   "dependencies": {
-    "@pinia/nuxt": "^1.0.3",
+    "@pinia/nuxt": "^1.0.4",
     "bootstrap": "^5.3.9",
-    "firebase": "^13.5.0",
+    "firebase": "^13.5.1",
     "pinia": "^4.1.0",
     "sass": "^1.109.0"
   },
