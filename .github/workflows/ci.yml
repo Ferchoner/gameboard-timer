@@ -27,6 +27,11 @@ jobs:
           node-version: "24" # misma versión que el deploy (main.yml)
           cache: npm
 
+      # Falla si package-lock.json resuelve alguna dependencia fuera de su rango
+      # (scripts/check-lockfile.mjs). Va antes de npm ci para que el error diga qué paquete es.
+      - name: Coherencia de package-lock.json
+        run: npm run check:lock
+
       - name: Instalar dependencias
         run: npm ci
 
@@ -51,11 +56,11 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      # El emulador de Firestore (firebase-tools) necesita Java 21 o posterior
+      # El emulador de Firestore necesita Java 25 desde firebase-tools 16 (antes bastaba 21)
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "25"
 
       - name: Versión de firebase-tools
         id: firebase-tools
