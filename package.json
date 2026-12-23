@@ -20,7 +20,7 @@
     "@nuxt/devtools": "^4.3.0",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
-    "firebase-tools": "15.39.0",
+    "firebase-tools": "16.0.1",
     "nuxt": "^4.7.1",
     "typescript": "6.0.3",
     "vitest": "^5.1.2",
