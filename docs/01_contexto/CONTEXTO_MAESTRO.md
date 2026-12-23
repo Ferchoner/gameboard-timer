@@ -70,7 +70,7 @@ terminada; ahora entra en una etapa de mejoras y ajustes.
 - Dependabot tampoco propone versiones mayores de sass: Sass 2 no compila Bootstrap 5.3 (PR #53
   cerrado, Fernando, 2026-12-23). Se revisa cuando Bootstrap lo soporte.
 - La CI revisa que `package-lock.json` sea coherente (`npm run check:lock`) antes de `npm ci`, y
-  el emulador de reglas usa Java 25, que pide firebase-tools 16 (PR #55, Fernando, 2026-12-23).
+  el emulador de reglas usa Java 25, que pide firebase-tools 16 (PR #56, Fernando, 2026-12-23).
 
 ## Pendientes
 
