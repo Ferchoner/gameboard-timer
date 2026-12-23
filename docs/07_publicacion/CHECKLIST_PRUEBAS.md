@@ -12,6 +12,7 @@ Leyenda: ✅ comprobado · ⚠️ con observaciones · ⬜ pendiente.
 |---|---|
 | Build de producción | `NITRO_PRESET=github-pages npm run build` sin errores |
 | Tipos | `npm run typecheck` sin errores |
+| Lockfile | `npm run check:lock`: ninguna dependencia de `package-lock.json` fuera de su rango; `npm run test:unit` (`checkLockfile.spec.js`) prueba qué detecta |
 | Tamaño del JS | `npm run size`: el JS que se carga al arrancar (chunk de entrada y sus importaciones estáticas) no pasa de 280 KB gzip; `npm run test:unit` (`bundleSize.spec.js`) prueba cómo se suma |
 | Reloj (`useCountdown`) | `npm run test:unit`: inicio, pausa, tiempo real sin intervalos, aviso único al llegar a 0, reinicios, sin intervalos tras `dispose` |
 | Store (`TimerStore`) | `npm run test:unit`: límites de 1 y 12 jugadores, "−" quita al último, tiempo común como número, índice en rango, Firestore solo con sesión, guardado del reloj solo con cambios, borrar quita la referencia por id, aviso si falla una escritura |
@@ -19,7 +20,7 @@ Leyenda: ✅ comprobado · ⚠️ con observaciones · ⬜ pendiente.
 | Mensajes de login y registro | `npm run test:unit` (`authErrors.spec.js`) y `npm run test:e2e` (`cuenta.spec.js`): contraseña de menos de 6 caracteres sin llamar a Firebase; con Firebase Auth simulado, el login cierra su modal y su fondo |
 | Guardado del timer (`useAutoSave`) | `npm run test:unit`: guarda cada 15 s (no antes), al pausar un jugador y al pausar todos (Continuous), al pasar a segundo plano y en `pagehide` (una sola vez si ya estaba oculta), y el primer guardado tras un salto de reloj guarda el tiempo real |
 | Jugadores nuevos (`randomPlayer`) | `npm run test:unit`: nombre de la lista y color `#rrggbb` |
-| Reglas de Firestore | `npm run test:rules` (emulador, necesita Java 21+): cada usuario solo lo suyo, sin sesión nada, otras colecciones negadas; cada documento que escribe la app pasa y los campos extra, faltantes, de otro tipo o fuera de tamaño se rechazan (SPEC 09) |
+| Reglas de Firestore | `npm run test:rules` (emulador, necesita Java 25+): cada usuario solo lo suyo, sin sesión nada, otras colecciones negadas; cada documento que escribe la app pasa y los campos extra, faltantes, de otro tipo o fuera de tamaño se rechazan (SPEC 09) |
 | Editor como invitado | `npm run test:e2e` (`editor.spec.js`): crear, tiempo común y reinicio, "+" y "−", límites, validaciones con "Update Timer" y la X, confirmación al borrar, borrar el último timer editado |
 | Timer en marcha | `npm run test:e2e` (`reloj.spec.js`), con reloj y visibilidad simulados: modo normal, Continuous con jugadores en 0, todos en 0, alarma al volver de segundo plano, volver con el JS congelado (tiempo real, llegar a 0, Continuous), salir y volver como invitado, Wake Lock al entrar y salir |
 | Rutas en producción | `npm run test:e2e` (`rutas.spec.js`): recargar `/timers` y `/user/signup-form`, "Timer not found" en `/timer-app/0` y `/timer-app/abc` |

@@ -74,13 +74,13 @@ Toda la documentación vive en `docs/`. Si algo aquí contradice `docs/`, gana `
   Las specs se escriben en español (`Borrador`, `En revisión`, `Aprobado`, `Implementado`, `Obsoleto`).
 - Antes de abrir un PR: `npm run build` y `npm run typecheck` sin errores, `npm test` en verde y la
   checklist manual de `docs/07_publicacion/CHECKLIST_PRUEBAS.md` en lo que toque el cambio. La CI
-  (`.github/workflows/ci.yml`) repite el build, el typecheck, las unitarias, las reglas, el tamaño
-  del JS y las E2E en cada PR, en jobs paralelos. El check que exige el ruleset de `master` es
+  (`.github/workflows/ci.yml`) revisa que `package-lock.json` sea coherente y repite el build, el
+  typecheck, las unitarias, las reglas, el tamaño del JS y las E2E en cada PR, en jobs paralelos. El check que exige el ruleset de `master` es
   **Build y pruebas**: no cambiarle el nombre (SPEC 08).
 - Workflows: `ci.yml` (cada PR), `main.yml` (publica la app en cada push a `master`) y `rules.yml`
   (publica `firestore.rules` cuando cambian en `master`). Dependabot (`.github/dependabot.yml`)
-  abre PRs de actualización cada lunes (sin versiones mayores de TypeScript: vue-tsc no soporta la
-  7). Las acciones van fijadas por SHA con la versión en un comentario.
+  abre PRs de actualización cada lunes (sin versiones mayores de TypeScript, porque vue-tsc no soporta la
+  7, ni de sass, porque Sass 2 no compila Bootstrap 5). Las acciones van fijadas por SHA con la versión en un comentario.
 - Un cambio de comportamiento lleva su prueba en `tests/unit/` o `tests/e2e/`.
 - Al terminar: informa archivos modificados, pruebas hechas, riesgos y siguiente paso, y revisa
   qué documentos de `docs/` y el `README.md` quedaron desfasados.
@@ -96,7 +96,7 @@ Toda la documentación vive en `docs/`. Si algo aquí contradice `docs/`, gana `
 - `npm run typecheck` — revisa los tipos de los `.ts` y `.vue` con `vue-tsc` (`nuxi typecheck`).
   Debe terminar sin errores y sin `@ts-ignore` nuevos.
 - `npm run test:unit` — pruebas unitarias con Vitest (`tests/unit/`: `useCountdown`, `useAutoSave`,
-  `TimerStore`, `UserStore`, `randomPlayer`, `authErrors`, `icons` y `bundleSize`).
+  `TimerStore`, `UserStore`, `randomPlayer`, `authErrors`, `icons`, `bundleSize` y `checkLockfile`).
 - `npm run test:e2e` — pruebas E2E con Playwright (`tests/e2e/`) contra el build de producción, en
   Chromium de escritorio y móvil emulado. Antes: `NITRO_PRESET=github-pages npm run build`. La
   primera vez: `npx playwright install chromium`.
@@ -104,8 +104,11 @@ Toda la documentación vive en `docs/`. Si algo aquí contradice `docs/`, gana `
 - `npm run size` — falla si el JavaScript que se carga al arrancar (chunk de entrada y sus
   importaciones estáticas) pasa de 280 KB gzip (`scripts/check-bundle-size.mjs`). Antes:
   `NITRO_PRESET=github-pages npm run build`.
+- `npm run check:lock` — falla si `package-lock.json` resuelve alguna dependencia (no peer) a una
+  versión fuera de su rango (`scripts/check-lockfile.mjs`). No necesita `npm ci` antes. Si falla,
+  regenerar el lock con `npm install` y revisar el diff.
 - `npm run test:rules` — pruebas de `firestore.rules` con el emulador de Firestore
-  (`tests/rules/`). Necesita Java 21 o posterior; la CI lo instala. Las reglas se publican solas
+  (`tests/rules/`). Necesita Java 25 o posterior (firebase-tools 16); la CI lo instala. Las reglas se publican solas
   con `rules.yml` tras el merge, si cambian (ver `docs/07_publicacion/PUBLICACION_GITHUB_PAGES.md`).
 
 No hay linter configurado.

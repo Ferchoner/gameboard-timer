@@ -67,6 +67,10 @@ terminada; ahora entra en una etapa de mejoras y ajustes.
   el de entrada y el chequeo viejo fallaba sin que pesara más (Fernando, 2026-11-30).
 - Dependabot no propone versiones mayores de TypeScript: vue-tsc aún no funciona con TypeScript 7
   (PR #28, Fernando, 2026-11-12). Se revisa cuando vue-tsc lo soporte.
+- Dependabot tampoco propone versiones mayores de sass: Sass 2 no compila Bootstrap 5.3 (PR #53
+  cerrado, Fernando, 2026-12-23). Se revisa cuando Bootstrap lo soporte.
+- La CI revisa que `package-lock.json` sea coherente (`npm run check:lock`) antes de `npm ci`, y
+  el emulador de reglas usa Java 25, que pide firebase-tools 16 (PR #55, Fernando, 2026-12-23).
 
 ## Pendientes
 

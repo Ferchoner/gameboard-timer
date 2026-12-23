@@ -20,7 +20,13 @@
   todos los PRs.
 - El deploy no corre pruebas: con el ruleset no entra nada en rojo a `master`.
 - Dependabot (`.github/dependabot.yml`) abre PRs cada lunes y pasan por la misma CI. No propone
-  versiones mayores de TypeScript hasta que vue-tsc las soporte (PR #28).
+  versiones mayores de TypeScript hasta que vue-tsc las soporte (PR #28), ni de sass hasta que
+  Bootstrap compile con Sass 2 (PR #53).
+- Dependabot puede dejar `package-lock.json` incoherente (una dependencia anidada fuera de su
+  rango). `npm ci` lo tolera hasta que sale una versión nueva de ese paquete y entonces falla en
+  todas las ramas, `master` incluido (diciembre de 2026, PR #55). El paso "Coherencia de
+  package-lock.json" de la CI (`npm run check:lock`) lo detecta en el mismo PR de Dependabot. Si
+  falla, regenerar el lock en una rama con `npm install` y revisar el diff.
 - No cambiar `baseURL`, el preset ni el workflow sin aprobación: rompen las rutas publicadas.
 
 ## Probar el build como en producción
